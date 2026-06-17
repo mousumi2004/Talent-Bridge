@@ -20,6 +20,10 @@ const placementSchema = new mongoose.Schema({
     type: Number,
     required: true
   },
+  requiredSkills: {
+    type: [String],
+    default: []
+  },
   date: {
     type: Date,
     default: Date.now

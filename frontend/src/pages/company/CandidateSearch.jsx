@@ -11,23 +11,33 @@ const CandidateSearch = () => {
   const candidates = [
     {
       id: 1,
-      name: "John Doe",
-      university: "Tech University",
+      name: "Mousumi Student",
+      university: "Demo Institute of Technology",
       degree: "B.Tech in Computer Science",
       skills: ["React", "Node.js", "Python"],
-      experience: "Fresh Graduate",
-      location: "New Delhi",
+      experience: "Final Year",
+      location: "Kolkata",
       matchScore: 95
     },
     {
       id: 2,
-      name: "Jane Smith",
-      university: "Engineering College",
-      degree: "B.Tech in Electronics",
-      skills: ["Java", "Spring Boot", "SQL"],
-      experience: "1 Year",
-      location: "Bangalore",
+      name: "Riya Sharma",
+      university: "Demo Institute of Technology",
+      degree: "B.Tech in Information Technology",
+      skills: ["React", "TypeScript", "SQL"],
+      experience: "Final Year",
+      location: "Bengaluru",
       matchScore: 88
+    },
+    {
+      id: 3,
+      name: "Arjun Mehta",
+      university: "Demo Institute of Technology",
+      degree: "B.Tech in Computer Science",
+      skills: ["Python", "Machine Learning", "FastAPI"],
+      experience: "Final Year",
+      location: "Pune",
+      matchScore: 84
     }
   ];
 

@@ -35,6 +35,7 @@ exports.register = async (req, res) => {
     );
 
     res.status(201).json({
+      success: true,
       message: 'User registered successfully',
       token,
       user: {
@@ -85,6 +86,7 @@ exports.login = async (req, res) => {
 
     // Send response
     res.json({
+      success: true,
       message: 'Login successful',
       token,
       user: {
@@ -102,7 +104,7 @@ exports.login = async (req, res) => {
 
 exports.verifyToken = async (req, res) => {
   try {
-    const user = await User.findById(req.user.userId)
+    const user = await User.findById(req.user._id || req.user.userId)
       .select('-password');
     
     if (!user) {
@@ -110,6 +112,7 @@ exports.verifyToken = async (req, res) => {
     }
 
     res.json({
+      success: true,
       user: {
         id: user._id,
         name: user.name,

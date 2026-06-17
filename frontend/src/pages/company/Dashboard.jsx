@@ -7,52 +7,52 @@ const Dashboard = () => {
 
   // Sample data - replace with API integration
   const stats = {
-    activeJobs: 12,
-    totalApplications: 245,
-    shortlisted: 45,
-    interviews: 28,
-    offersAccepted: 15,
-    averagePackage: "12 LPA"
+    activeJobs: 7,
+    totalApplications: 126,
+    shortlisted: 38,
+    interviews: 18,
+    offersAccepted: 9,
+    averagePackage: "9.6 LPA"
   };
 
   const recentApplications = [
     {
       id: 1,
-      candidateName: "John Doe",
-      role: "Software Engineer",
-      university: "Tech University",
+      candidateName: "Mousumi Student",
+      role: "Frontend Developer",
+      university: "Demo Institute of Technology",
       skills: ["React", "Node.js", "MongoDB"],
       status: "Shortlisted",
-      appliedDate: "2024-01-15"
+      appliedDate: "2026-06-02"
     },
     {
       id: 2,
-      candidateName: "Jane Smith",
-      role: "Frontend Developer",
-      university: "Engineering College",
+      candidateName: "Riya Sharma",
+      role: "UI Developer",
+      university: "Demo Institute of Technology",
       skills: ["React", "TypeScript", "CSS"],
       status: "In Review",
-      appliedDate: "2024-01-14"
+      appliedDate: "2026-06-04"
     }
   ];
 
   const upcomingInterviews = [
     {
       id: 1,
-      candidateName: "Mike Johnson",
-      role: "Full Stack Developer",
+      candidateName: "Arjun Mehta",
+      role: "ML Engineer Intern",
       time: "10:00 AM",
-      date: "2024-01-20",
+      date: "2026-06-21",
       type: "Technical",
       round: "2nd"
     },
     {
       id: 2,
-      candidateName: "Sarah Williams",
-      role: "DevOps Engineer",
+      candidateName: "Sara Khan",
+      role: "UI Developer",
       time: "2:00 PM",
-      date: "2024-01-20",
-      type: "System Design",
+      date: "2026-06-24",
+      type: "Portfolio Review",
       round: "1st"
     }
   ];
@@ -61,7 +61,7 @@ const Dashboard = () => {
     <div className="p-6">
       <div className="mb-6">
         <h1 className="text-2xl font-bold">Company Dashboard</h1>
-        <p className="text-gray-600">Welcome, {user?.companyName}</p>
+        <p className="text-gray-600">Welcome, {user?.companyName || user?.name || 'TalentCorp Recruiter'}</p>
       </div>
 
       {/* Stats Overview */}

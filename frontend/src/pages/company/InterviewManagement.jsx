@@ -5,9 +5,9 @@ import AIInterviewPrep from '../../components/interview/AIInterviewPrep';
 const InterviewManagement = () => {
   // Example interviews data
   const [interviews, setInterviews] = useState([
-    { id: 1, candidate: 'John Doe', position: 'Software Engineer', date: '2024-12-28', status: 'Scheduled' },
-    { id: 2, candidate: 'Jane Smith', position: 'Data Analyst', date: '2024-12-29', status: 'Pending' },
-    { id: 3, candidate: 'Samuel Green', position: 'Project Manager', date: '2024-12-30', status: 'Completed' },
+    { id: 1, candidate: 'Mousumi Student', position: 'Frontend Developer', date: '2026-06-21', status: 'Scheduled' },
+    { id: 2, candidate: 'Arjun Mehta', position: 'ML Engineer Intern', date: '2026-06-24', status: 'Pending' },
+    { id: 3, candidate: 'Sara Khan', position: 'UI Developer', date: '2026-06-26', status: 'Completed' },
   ]);
 
   return (
