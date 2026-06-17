@@ -28,12 +28,12 @@ const Placements = () => {
             const response = await UniversityService.getAvailableData();
             if (response.success) {
                 const formattedPlacements = response.data.placements.map(placement => ({
-                    id: placement._id,
-                    studentName: placement.student?.name || 'Unknown Student',
-                    company: placement.company?.name || 'Unknown Company',
+                    id: placement.id || placement._id,
+                    studentName: placement.student?.name || placement.studentName || 'Unknown Student',
+                    company: placement.companyDetails?.name || placement.company?.name || placement.company || 'Unknown Company',
                     role: placement.role || 'Not specified',
                     package: placement.package || 0,
-                    department: placement.student?.department || 'Not specified',
+                    department: placement.student?.department || placement.department || 'Not specified',
                     date: new Date(placement.date).toLocaleDateString(),
                     status: placement.status || 'Completed'
                 }));

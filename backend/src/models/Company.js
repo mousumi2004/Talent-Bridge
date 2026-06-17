@@ -3,9 +3,11 @@ const mongoose = require('mongoose');
 
 const companySchema = new mongoose.Schema({
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+    name: String,
     industry: String,
     size: String,
     location: String,
+    status: { type: String, default: 'active' },
     jobListings: [{
       title: String,
       description: String,

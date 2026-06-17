@@ -34,7 +34,7 @@ const studentRoutes = require('./routes/student.routes');
 
 // Middleware
 app.use(cors({
-    origin: 'http://localhost:3000', // Your frontend URL
+    origin: process.env.CLIENT_ORIGIN || 'http://localhost:3000', // Your frontend URL
     credentials: true
   }));
 app.use(express.json());

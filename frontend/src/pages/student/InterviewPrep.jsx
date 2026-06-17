@@ -36,17 +36,17 @@ const InterviewPrep = () => {
   const upcomingMocks = [
     {
       id: 1,
-      company: 'Tech Corp',
-      role: 'Software Engineer',
-      date: '2024-01-20',
+      company: 'TalentCorp',
+      role: 'Frontend Developer',
+      date: '2026-06-21',
       time: '10:00 AM',
       type: 'Technical'
     },
     {
       id: 2,
-      company: 'Startup Inc',
+      company: 'BridgeWorks',
       role: 'Full Stack Developer',
-      date: '2024-01-22',
+      date: '2026-06-25',
       time: '2:00 PM',
       type: 'HR'
     }

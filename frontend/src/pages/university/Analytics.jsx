@@ -54,13 +54,17 @@ const Analytics = () => {
       const highestPlacement = placements.reduce((max, p) => 
           (p.package > (max?.package || 0)) ? p : max, null);
   
+      const packageGrowth = previousYearPlacements.length > 0
+          ? ((avgPackageCurrent / avgPackagePrevious - 1) * 100).toFixed(1)
+          : '0.0';
+
       return {
           totalStudents: students.length,
           placedStudents: currentYearPlacements.length,
           averagePackage: avgPackageCurrent.toFixed(2),
           companiesVisited: companies.length,
           highestPackage: highestPlacement?.package || 0,
-          packageGrowth: ((avgPackageCurrent / avgPackagePrevious - 1) * 100).toFixed(1),
+          packageGrowth,
           newCompanies: companies.filter(c => new Date(c.createdAt).getFullYear() === currentYear).length,
           highestPackageCompany: highestPlacement?.company?.name || 'N/A',
           previousYearTotal: previousYearPlacements.length

@@ -14,27 +14,39 @@ const JobSearch = () => {
   const jobs = [
     {
       id: 1,
-      title: 'Software Developer',
-      company: 'Tech Corp',
-      location: 'Remote',
+      title: 'Frontend Developer',
+      company: 'TalentCorp',
+      location: 'Bengaluru',
       type: 'Full-time',
-      salary: '$80,000 - $100,000',
-      description: 'Looking for a skilled software developer...',
-      skills: ['React', 'Node.js', 'MongoDB'],
+      salary: '8-10 LPA',
+      description: 'Build responsive recruitment dashboards and candidate workflows.',
+      skills: ['React', 'TypeScript', 'CSS'],
       posted: '2 days ago',
       matchPercentage: 95
     },
     {
       id: 2,
-      title: 'Frontend Engineer',
-      company: 'Startup Inc',
-      location: 'New York',
+      title: 'Full Stack Intern',
+      company: 'BridgeWorks',
+      location: 'Hyderabad',
+      type: 'Internship',
+      salary: '7-9 LPA',
+      description: 'Work across React, Node.js APIs, and MongoDB-backed features.',
+      skills: ['React', 'Node.js', 'MongoDB'],
+      posted: '4 days ago',
+      matchPercentage: 91
+    },
+    {
+      id: 3,
+      title: 'Cloud Associate',
+      company: 'CloudNova Systems',
+      location: 'Pune',
       type: 'Full-time',
-      salary: '$90,000 - $120,000',
-      description: 'Join our fast-growing team...',
-      skills: ['React', 'TypeScript', 'CSS'],
+      salary: '10-12 LPA',
+      description: 'Support cloud automation and deployment workflows.',
+      skills: ['Python', 'FastAPI', 'Cloud'],
       posted: '1 week ago',
-      matchPercentage: 85
+      matchPercentage: 82
     }
   ];
 

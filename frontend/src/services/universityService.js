@@ -1,7 +1,7 @@
 // frontend/src/services/universityService.js
 import axios from 'axios';
 
-const BASE_URL = 'http://localhost:5000/api/university';
+const BASE_URL = process.env.REACT_APP_UNIVERSITY_API_URL || 'http://localhost:5000/api/university';
 
 const axiosInstance = axios.create({
   baseURL: BASE_URL,

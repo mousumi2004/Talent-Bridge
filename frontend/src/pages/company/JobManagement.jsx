@@ -11,25 +11,25 @@ const JobManagement = () => {
   const jobs = [
     {
       id: 1,
-      title: "Senior Software Engineer",
+      title: "Frontend Developer",
       type: "Full-time",
-      location: "Remote",
-      applications: 45,
+      location: "Bengaluru",
+      applications: 42,
       status: "active",
-      postedDate: "2024-01-10",
-      requirements: ["5+ years experience", "React", "Node.js"],
-      salary: "18-22 LPA"
+      postedDate: "2026-06-01",
+      requirements: ["React", "TypeScript", "CSS"],
+      salary: "8-10 LPA"
     },
     {
       id: 2,
-      title: "Product Manager",
+      title: "Full Stack Intern",
       type: "Full-time",
-      location: "Bangalore",
-      applications: 32,
+      location: "Hyderabad",
+      applications: 36,
       status: "active",
-      postedDate: "2024-01-12",
-      requirements: ["3+ years experience", "Agile", "Product Development"],
-      salary: "20-25 LPA"
+      postedDate: "2026-06-03",
+      requirements: ["React", "Node.js", "MongoDB"],
+      salary: "7-9 LPA"
     }
   ];
 
@@ -52,19 +52,19 @@ const JobManagement = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
         <div className="bg-white p-6 rounded-lg shadow">
           <h3 className="text-sm text-gray-600">Active Jobs</h3>
-          <p className="text-2xl font-bold text-blue-600">12</p>
+          <p className="text-2xl font-bold text-blue-600">7</p>
         </div>
         <div className="bg-white p-6 rounded-lg shadow">
           <h3 className="text-sm text-gray-600">Total Applications</h3>
-          <p className="text-2xl font-bold">245</p>
+          <p className="text-2xl font-bold">126</p>
         </div>
         <div className="bg-white p-6 rounded-lg shadow">
           <h3 className="text-sm text-gray-600">Interviews Scheduled</h3>
-          <p className="text-2xl font-bold text-green-600">28</p>
+          <p className="text-2xl font-bold text-green-600">18</p>
         </div>
         <div className="bg-white p-6 rounded-lg shadow">
           <h3 className="text-sm text-gray-600">Positions Filled</h3>
-          <p className="text-2xl font-bold text-purple-600">15</p>
+          <p className="text-2xl font-bold text-purple-600">9</p>
         </div>
       </div>
 

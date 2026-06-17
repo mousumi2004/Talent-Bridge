@@ -6,6 +6,7 @@ import { Typography } from '@mui/material';
 
 
 const Login = () => {
+  const isDemoMode = process.env.REACT_APP_DEMO_MODE === 'true';
   const navigate = useNavigate();
   const { login } = useAuth();
   const [formData, setFormData] = useState({
@@ -36,7 +37,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!captchaVerified) {
+    if (!isDemoMode && !captchaVerified) {
       setError('Please complete the CAPTCHA'); // Show error if CAPTCHA is not clicked
       return;
     }
@@ -134,10 +135,12 @@ const Login = () => {
               required
               className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
             />
-            <ReCAPTCHA
-              sitekey="6LcqR60qAAAAADFOFBJTDI44wR0pCDSk7wFEf2bO" // Replace with your Site Key
-              onChange={handleCaptcha}
-            />
+            {!isDemoMode && (
+              <ReCAPTCHA
+                sitekey="6LcqR60qAAAAADFOFBJTDI44wR0pCDSk7wFEf2bO" // Replace with your Site Key
+                onChange={handleCaptcha}
+              />
+            )}
             <button
               type="submit"
               disabled={loading}

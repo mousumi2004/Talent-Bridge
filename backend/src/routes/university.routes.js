@@ -255,11 +255,11 @@ router.get('/get-available-data', async (req, res) => {
       const placements = await Placement.find()
         .populate({
           path: 'student',
-          select: 'name email' // Add any other student fields you want
+          select: 'name email department cgpa year'
         })
         .populate({
           path: 'company',
-          select: 'name' // Add any other company fields you want
+          select: 'name industry location'
         });
   
       // Format the response
@@ -271,6 +271,11 @@ router.get('/get-available-data', async (req, res) => {
         package: p.package,
         date: p.date
       }));
+      const placedStudentIds = new Set(
+        placements
+          .map(placement => placement.student?._id?.toString())
+          .filter(Boolean)
+      );
   
       res.json({
         success: true,
@@ -278,7 +283,11 @@ router.get('/get-available-data', async (req, res) => {
           students: students.map(student => ({
             id: student._id,
             name: student.name || 'Not specified',
-            email: student.email
+            email: student.email,
+            department: student.department || 'Not specified',
+            batch: student.year || 'Not specified',
+            status: placedStudentIds.has(student._id.toString()) ? 'Placed' : 'Active',
+            cgpa: student.cgpa || 'N/A'
           })),
           companies: companies.map(company => ({
             id: company._id,
@@ -286,10 +295,15 @@ router.get('/get-available-data', async (req, res) => {
           })),
           placements: placements.map(placement => ({
             id: placement._id,
+            _id: placement._id,
             studentName: placement.student?.name || 'Unknown Student',
+            student: placement.student,
             company: placement.company?.name || 'Unknown Company',
+            companyDetails: placement.company,
             role: placement.role,
             package: placement.package,
+            requiredSkills: placement.requiredSkills || [],
+            department: placement.student?.department || 'Not specified',
             date: placement.date
           }))
         }
@@ -316,17 +330,17 @@ router.get('/dashboard-stats', async (req, res) => {
         .sort({ date: -1 });
   
       // Calculate placement stats
-      const placedStudents = placements.length;
-      const placementRate = totalStudents > 0 
-        ? ((placedStudents / totalStudents) * 100).toFixed(1) 
+      const placedStudents = new Set(placements.map(placement => placement.student?._id?.toString()).filter(Boolean)).size;
+      const placementRate = totalStudents > 0
+        ? Number(((placedStudents / totalStudents) * 100).toFixed(1))
         : 0;
-  
+
       // Calculate average package
       const totalPackages = placements.reduce((sum, p) => sum + p.package, 0);
-      const averagePackage = placedStudents > 0 
-        ? (totalPackages / placedStudents).toFixed(1) 
+      const averagePackage = placements.length > 0
+        ? Number((totalPackages / placements.length).toFixed(1))
         : 0;
-  
+
       // Get active companies count
       const activeCompanies = await Company.countDocuments({ status: 'active' });
   
@@ -336,14 +350,14 @@ router.get('/dashboard-stats', async (req, res) => {
         studentName: p.student.name,
         company: p.company.name,
         role: p.role,
-        package: `${p.package} LPA`,
-        date: p.date
+        package: p.package,
+        placementDate: p.date
       }));
   
       // Get upcoming placement drives
       const today = new Date();
       const upcomingDrives = await PlacementDrive.find({
-        date: { $gte: today }
+        driveDate: { $gte: today }
       })
       .populate('company', 'name')
       .sort({ date: 1 })
@@ -352,10 +366,15 @@ router.get('/dashboard-stats', async (req, res) => {
       const formattedDrives = upcomingDrives.map(drive => ({
         id: drive._id,
         company: drive.company.name,
-        date: drive.date,
-        roles: drive.jobRoles?.map(role => role.title) || [],
+        driveDate: drive.driveDate,
+        roles: (drive.jobRoles || drive.positions || []).map(role => ({
+          title: role.title || role.role,
+          package: role.package,
+          openings: role.openings
+        })),
+        eligibilityCriteria: drive.eligibilityCriteria,
         eligibility: `${drive.eligibilityCriteria?.minimumCGPA || 0} CGPA`,
-        registrations: drive.registeredStudents?.length || 0
+        registrationCount: drive.registeredStudents?.length || 0
       }));
   
       const dashboardData = {

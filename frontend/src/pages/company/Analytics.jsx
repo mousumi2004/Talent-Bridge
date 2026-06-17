@@ -37,10 +37,10 @@ const Analytics = () => {
   ];
 
   const universityPerformance = [
-    { university: 'IIT Delhi', hires: 50, avgPackage: 20 },
-    { university: 'NIT Trichy', hires: 40, avgPackage: 18 },
-    { university: 'BITS Pilani', hires: 45, avgPackage: 19 },
-    { university: 'IIT Bombay', hires: 55, avgPackage: 22 },
+    { university: 'Demo Institute of Technology', hires: 50, avgPackage: 20 },
+    { university: 'Eastern Tech University', hires: 40, avgPackage: 18 },
+    { university: 'National Engineering College', hires: 45, avgPackage: 19 },
+    { university: 'Metro School of Technology', hires: 55, avgPackage: 22 },
   ];
 
   const salaryDistribution = [
